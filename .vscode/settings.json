@@ -1,0 +1,18 @@
+{
+    "files.associations": {
+        "fuxi-gmac.h": "c",
+        "fuxi-gmac-reg.h": "c",
+        "fuxi-os.h": "c",
+        "fuxi-errno.h": "c",
+        "mdio.h": "c",
+        "dcbnl.h": "c",
+        "types.h": "c",
+        "posix_types.h": "c",
+        "dma-mapping.h": "c",
+        "bitrev.h": "c",
+        "module.h": "c",
+        "ethtool.h": "c",
+        "interrupt.h": "c",
+        "workqueue.h": "c"
+    }
+}
