@@ -316,14 +316,14 @@ void fxgmac_phy_update_link(struct net_device *netdev)
     }
 }
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,15,0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
 static void fxgmac_phy_link_poll(struct timer_list *t)
 #else
 static void fxgmac_phy_link_poll(unsigned long data)
 #endif
 {
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,15,0))
-    struct fxgmac_pdata *pdata = from_timer(pdata, t, expansion.phy_poll_tm);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
+    struct fxgmac_pdata *pdata = container_of(t, struct fxgmac_pdata, expansion.phy_poll_tm);
 #else
     struct fxgmac_pdata *pdata = (struct fxgmac_pdata*)data;
 #endif
@@ -350,16 +350,14 @@ static void fxgmac_phy_link_poll(unsigned long data)
 
 int fxgmac_phy_timer_init(struct fxgmac_pdata *pdata)
 {
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,15,0))
-    init_timer_key(&pdata->expansion.phy_poll_tm, NULL, 0, "fuxi_phy_link_update_timer", NULL);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
+    timer_setup(&pdata->expansion.phy_poll_tm, fxgmac_phy_link_poll, 0);
 #else
     init_timer_key(&pdata->expansion.phy_poll_tm, 0, "fuxi_phy_link_update_timer", NULL);
-#endif
-    pdata->expansion.phy_poll_tm.expires = jiffies + HZ / 2;
     pdata->expansion.phy_poll_tm.function = (void *)(fxgmac_phy_link_poll);
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(4,15,0))
     pdata->expansion.phy_poll_tm.data = (unsigned long)pdata;
 #endif
+    pdata->expansion.phy_poll_tm.expires = jiffies + HZ / 2;
     add_timer(&pdata->expansion.phy_poll_tm);
 
     DPRINTK("fxgmac_phy_timer started, %lx\n", jiffies);

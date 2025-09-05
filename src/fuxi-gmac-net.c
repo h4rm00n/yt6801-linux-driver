@@ -766,14 +766,14 @@ static irqreturn_t fxgmac_dma_isr(int irq, void *data)
 
 
 #if FXGMAC_TX_HANG_TIMER_ENABLED
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
 static void fxgmac_tx_hang_timer_handler(struct timer_list *t)
 #else
 static void fxgmac_tx_hang_timer_handler(unsigned long data)
 #endif
 {
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0))
-    struct fxgmac_channel *channel = from_timer(channel, t, expansion.tx_hang_timer);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
+    struct fxgmac_channel *channel = container_of(t, struct fxgmac_channel, expansion.tx_hang_timer);
 #else
     struct fxgmac_channel *channel = (struct fxgmac_channel *)data;
 #endif
@@ -843,14 +843,14 @@ static void fxgmac_init_timers(struct fxgmac_pdata *pdata)
         if (!channel->tx_ring)
             break;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
     timer_setup(&channel->tx_timer, fxgmac_tx_timer, 0);
 #else
     setup_timer(&channel->tx_timer, fxgmac_tx_timer, (unsigned long)channel);
 #endif
 #if FXGMAC_TX_HANG_TIMER_ENABLED
     channel->tx_hang_timer_active = 0;
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0))
     timer_setup(&channel->tx_hang_timer, fxgmac_tx_hang_timer_handler, 0);
 #else
     setup_timer(&channel->tx_hang_timer, fxgmac_tx_hang_timer_handler, (unsigned long)channel);
