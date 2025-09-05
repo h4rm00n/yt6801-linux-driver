@@ -13,6 +13,7 @@
         "module.h": "c",
         "ethtool.h": "c",
         "interrupt.h": "c",
-        "workqueue.h": "c"
+        "workqueue.h": "c",
+        "netdevice.h": "c"
     }
 }
