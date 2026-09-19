@@ -1,6 +1,6 @@
 # YT6801 Linux Driver with Timer API Fix
 
-This repository contains a modified version of the official YT6801 Linux driver provided by Motorcomm. The modifications address a compilation issue encountered on newer Linux kernels (specifically tested on 6.15.9).
+This repository contains a modified version of the official YT6801 Linux driver provided by Motorcomm. The modifications address a compilation issue encountered on newer Linux kernels (specifically tested on 6.15.9). To build and install the driver, run `./yt_nic_install.sh` as root.
 
 ## Original Driver
 
